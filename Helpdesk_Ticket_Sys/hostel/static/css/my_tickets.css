@@ -1,0 +1,162 @@
+/* Reset + Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f9fafc;
+  color: #333;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #004d80;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+.nav-links a:hover {
+  background-color: #0066aa;
+}
+
+/* Back Button */
+.back-btn-container {
+  margin: 30px 80px 0;
+}
+
+.back-btn {
+  background-color: #004d80;
+  color: white;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 5px;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.back-btn:hover {
+  background-color: #0066aa;
+}
+
+/* Content Section */
+.content {
+  padding: 30px 80px;
+}
+
+.content h1 {
+  color: #002d4f;
+  font-size: 2em;
+  margin-bottom: 5px;
+}
+
+.content p {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+/* Tickets Layout */
+.tickets-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ticket {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.ticket:hover {
+  transform: translateY(-3px);
+}
+
+/* Status Labels */
+.status {
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: white;
+  border-top: 10px;
+  
+}
+
+.status.pending {
+  background-color: #f39c12;
+}
+
+.status.inprogress {
+  background-color: #3498db;
+}
+
+.status.resolved {
+  background-color: #2ecc71;
+}
+
+/* Delete Button */
+.delete-btn {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.delete-btn:hover {
+  background-color: #e60000;
+}
+/* Popup Message */
+.popup-message {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #28a745;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-weight: 500;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+  z-index: 9999;
+}
+
+.popup-message.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}

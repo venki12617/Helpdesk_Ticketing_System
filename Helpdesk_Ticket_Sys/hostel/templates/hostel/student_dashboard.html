@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard | Hostel Helpdesk</title>
+  <link rel="stylesheet" href="{% static 'css/student_dashboard.css' %}" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#">🏠 Home</a></li>
+
+        <!-- Dropdown Menu -->
+        <li class="dropdown">
+          <a href="#">📊 Dashboard ▾</a>
+          <div class="dropdown-content">
+            <a href="{% url 'raise_ticket' %}">Raise Ticket</a>
+            <a href="{% url 'my_tickets' %}">My Tickets</a>
+          </div>
+        </li>
+
+        <!--<li><a href="{% url 'feedback' %}">🗣️ Feedback</a></li>
+        <li><a href="{% url 'student_profile' %}">👤 Profile</a></li>-->
+        <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content">
+    <h1>Welcome, Student 👋</h1>
+    <p>Here you can raise issues, track your tickets, and share feedback.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h2>Raise a Ticket</h2>
+        <p>Report hostel issues quickly and easily.</p>
+        <a href="{% url 'raise_ticket' %}" class="btn">Raise Ticket</a>
+      </div>
+
+      <div class="card">
+        <h2>My Tickets</h2>
+        <p>Track all your submitted tickets and status updates.</p>
+        <a href="{% url 'my_tickets' %}" class="btn">My Tickets</a>
+      </div>
+
+      <!--<div class="card">
+        <h2>Feedback</h2>
+        <p>Share your experience to help us improve hostel facilities.</p>
+        <a href="{% url 'feedback' %}" class="btn">Feedback</a>
+      </div>-->
+    </div>
+  </main>
+</body>
+</html>

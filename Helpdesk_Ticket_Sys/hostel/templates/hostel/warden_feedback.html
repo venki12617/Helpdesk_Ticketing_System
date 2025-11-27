@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback Overview | Hostel Helpdesk - Warden</title>
+  <link rel="stylesheet" href="{% static 'css/warden_feedback.css' %}" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk - Warden</div>
+    <nav>
+      <ul class="nav-links inactive">
+        <li><a href="javascript:void(0)">🏠 Dashboard</a></li>
+        <li><a href="javascript:void(0)">Tickets</a></li>
+        <!--<li><a href="javascript:void(0)">Profile</a></li>-->
+        <li><a href="javascript:void(0)">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <a href="{% url 'warden_dashboard' %}" class="back-btn">⬅️ Back to Dashboard</a>
+    <h1>🗣️ Feedback Overview</h1>
+  </div>
+
+  <!-- Feedback Table -->
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>Feedback ID</th>
+          <th>Student</th>
+          <th>Ticket ID</th>
+          <th>Rating</th>
+          <th>Comment</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>F001</td>
+          <td>Venkat</td>
+          <td>T001</td>
+          <td>
+            <span class="stars">⭐⭐⭐⭐⭐</span>
+          </td>
+          <td>Issue resolved quickly!</td>
+          <td>2025-11-07</td>
+          <td><button class="btn delete" onclick="deleteFeedback(this)">🗑️ Delete</button></td>
+        </tr>
+        <tr>
+          <td>F002</td>
+          <td>Priya</td>
+          <td>T002</td>
+          <td>
+            <span class="stars">⭐⭐⭐</span>
+          </td>
+          <td>Wi-Fi fixed but slow.</td>
+          <td>2025-11-08</td>
+          <td><button class="btn delete" onclick="deleteFeedback(this)">🗑️ Delete</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="{% static 'js/warden_feedback.js' %}"></script>
+</body>
+</html>

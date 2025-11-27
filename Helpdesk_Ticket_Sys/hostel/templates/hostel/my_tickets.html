@@ -1,0 +1,99 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Tickets | Hostel Helpdesk</title>
+
+  <link rel="stylesheet" href="{% static 'css/student_dashboard.css' %}" />
+  <style>
+    /* small local overrides */
+    .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+    .top-row { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:18px; }
+    .btn { padding:8px 14px; border-radius:6px; display:inline-block; font-weight:600; }
+    .btn-primary { background:#004d80; color:#fff; border:0; }
+    table { width:100%; border-collapse:collapse; background:#fff; border-radius:8px; overflow:hidden; }
+    th, td { padding:12px 14px; text-align:left; border-bottom:1px solid #f0f0f0; }
+    thead th { background:#004d80; color:#fff; }
+    .actions a, .actions button { color:#004d80; background:none; border:none; cursor:pointer; font-weight:600; padding:0; margin-right:10px; }
+    .actions button { color:#c0392b; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🏛️ hostel_helpdesk</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{% url 'student_dashboard' %}">🏠 Home</a></li>
+        <li><a href="{% url 'raise_ticket' %}">➕ Raise Ticket</a></li>
+        <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="top-row">
+      <div>
+        <a href="{% url 'student_dashboard' %}" class="back-link">⬅ Back to Dashboard</a>
+        <h1 style="display:inline-block; margin:0;">My Tickets</h1>
+      </div>
+      <div>
+        <a href="{% url 'raise_ticket' %}" class="btn btn-primary">Raise New Ticket</a>
+      </div>
+    </div>
+
+    {% if messages %}
+      <div class="messages">
+        {% for msg in messages %}
+          <div class="message {{ msg.tags }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if tickets %}
+      <table aria-label="My tickets table">
+        <thead>
+          <tr>
+            <th style="width:80px">ID</th>
+            <th>Student</th>
+            <th>Room</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th style="width:120px">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for t in tickets %}
+          <tr>
+            <td>#{{ t.id }}</td>
+            <td>{{ t.student_name }}</td>
+            <td>{{ t.room_no }}</td>
+            <td>{{ t.category }}</td>
+            <td title="{{ t.description }}">{{ t.description|truncatechars:60 }}</td>
+            <td>{{ t.status }}</td>
+            <td>{{ t.created_at|date:"d M Y, H:i" }}</td>
+            <td class="actions">
+              <a href="{% url 'raise_ticket' %}">View</a>
+
+              <!-- Delete form (POST) -->
+              <form method="POST" action="{% url 'delete_ticket' t.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="no-data">
+        You have not raised any tickets yet. <a href="{% url 'raise_ticket' %}">Raise a ticket</a>.
+      </div>
+    {% endif %}
+  </div>
+
+</body>
+</html>

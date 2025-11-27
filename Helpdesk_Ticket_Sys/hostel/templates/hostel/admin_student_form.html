@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+        {% if mode == 'edit' %}Edit Student{% else %}Add Student{% endif %} | Hostel Helpdesk
+    </title>
+    <link rel="stylesheet" href="{% static 'css/admin_students.css' %}">
+</head>
+
+<body>
+
+<header class="navbar inactive-navbar">
+    <div class="logo">🏛️ Hostel Helpdesk - Admin</div>
+    <nav>
+        <ul class="nav-links">
+            <li><a href="{% url 'admin_dashboard' %}">🏠 Home</a></li>
+            <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="content">
+
+    <div class="header-section">
+        <a href="{% url 'admin_students' %}" class="back-btn">← Back to Students</a>
+        <h1 style="margin-left:16px;">
+            {% if mode == 'edit' %}Edit Student{% else %}Add Student{% endif %}
+        </h1>
+    </div>
+
+    {% if messages %}
+        <div class="messages">
+            {% for msg in messages %}
+                <div class="message {{ msg.tags }}">{{ msg }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Correct dynamic action -->
+    <form method="post"
+          action="{% if mode == 'edit' %}
+                    {% url 'admin_edit_student' editing_user.id %}
+                  {% else %}
+                    {% url 'admin_add_student' %}
+                  {% endif %}"
+          class="student-form"
+          style="max-width:700px; margin:20px auto;">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <label for="username">Username</label><br>
+        <input id="username" name="username" type="text" required
+               value="{{ initial.username|default:'' }}"><br><br>
+
+        <!-- Email -->
+        <label for="email">Email</label><br>
+        <input id="email" name="email" type="email" required
+               value="{{ initial.email|default:'' }}"><br><br>
+
+        <!-- Password -->
+        <label for="password">
+            {% if mode == 'edit' %}
+                Password (leave blank to keep current)
+            {% else %}
+                Password
+            {% endif %}
+        </label><br>
+
+        <input id="password" name="password" type="password"
+               {% if mode != 'edit' %}required{% endif %}><br><br>
+
+        <!-- Phone -->
+        <label for="phone">Phone</label><br>
+        <input id="phone" name="phone" type="text"
+               value="{{ initial.phone|default:'' }}"><br><br>
+
+        <!-- Room No -->
+        <label for="room_no">Room No</label><br>
+        <input id="room_no" name="room_no" type="text"
+               value="{{ initial.room_no|default:'' }}"><br><br>
+
+        <div style="display:flex; gap:12px; margin-top:12px;">
+            <button type="submit" class="btn add-btn">
+                {% if mode == 'edit' %}Save Changes{% else %}Create Student{% endif %}
+            </button>
+
+            <a href="{% url 'admin_students' %}" class="btn back-btn"
+               style="text-decoration:none; display:inline-block; padding:10px 14px; background:#e0e6ef; color:#222; border-radius:6px;">
+                Cancel
+            </a>
+        </div>
+    </form>
+
+</main>
+
+</body>
+</html>

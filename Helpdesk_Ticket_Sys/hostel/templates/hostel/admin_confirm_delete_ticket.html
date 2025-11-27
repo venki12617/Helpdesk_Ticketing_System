@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Ticket #{{ ticket.id }} | Hostel Helpdesk</title>
+  <link rel="stylesheet" href="{% static 'css/admin_tickets.css' %}">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk - Admin</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{% url 'admin_dashboard' %}">🏠 Dashboard</a></li>
+        <li><a href="{% url 'admin_tickets' %}">🎫 Tickets</a></li>
+        <!--<li><a href="#">Feedback</a></li>
+        <li><a href="#">Profile</a></li>-->
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" style="max-width: 600px; margin-top: 40px;">
+    <a href="{% url 'admin_tickets' %}" class="back-btn">⬅ Back to Tickets</a>
+
+    <div class="confirm-card" style="background:#fff; padding:20px; margin-top:20px; border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,0.1);">
+      <h2>Delete Ticket #{{ ticket.id }}?</h2>
+      <p>
+        Are you sure you want to <strong>permanently delete</strong> this ticket?<br>
+        This action cannot be undone.
+      </p>
+
+      <p style="margin-top: 10px;">
+        <strong>Student:</strong> {{ ticket.student_name }}<br>
+        <strong>Room:</strong> {{ ticket.room_no }}<br>
+        <strong>Category:</strong> {{ ticket.category }}<br>
+        <strong>Status:</strong> {{ ticket.status }}<br>
+        <strong>Description:</strong> {{ ticket.description }}
+      </p>
+
+      <form method="post" style="margin-top: 18px;">
+        {% csrf_token %}
+        <button type="submit" class="btn delete">Yes, Delete</button>
+        <a href="{% url 'admin_tickets' %}" class="btn assign" style="text-decoration:none;">Cancel</a>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

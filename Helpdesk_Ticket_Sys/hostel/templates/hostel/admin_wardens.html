@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Wardens | Hostel Helpdesk</title>
+  <link rel="stylesheet" href="{% static 'css/admin_wardens.css' %}" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk Admin</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{% url 'admin_dashboard' %}">🏠 Home</a></li>
+        <li><a href="#">📊 Dashboard</a></li>
+        <!--<li><a href="#">👤 Profile</a></li>-->
+        <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content">
+    <div class="top-bar">
+      <a href="{% url 'admin_dashboard' %}" class="back-btn">← Back to Dashboard</a>
+      <a href="{% url 'admin_add_warden' %}" class="add-btn">+ Add Warden</a>
+    </div>
+
+    <h1>Manage Wardens 👨‍🏫</h1>
+
+    {% if messages %}
+      <div class="messages">
+        {% for msg in messages %}
+          <div class="message {{ msg.tags }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Assigned Block</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for w in wardens %}
+        <tr>
+          <td>{{ w.user.id }}</td>
+          <td>{{ w.user.username }}</td>
+          <td>{{ w.user.email }}</td>
+          <td>{{ w.phone|default:"-" }}</td>
+          <td>{{ w.room_no|default:"-" }}</td>
+          <td>
+            <a class="edit-btn" href="{% url 'admin_edit_warden' w.user.id %}">Edit</a>
+            <a class="delete-btn" href="{% url 'admin_delete_warden' w.user.id %}">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" style="text-align:center; padding:16px;">
+            No wardens found.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+
+</body>
+</html>

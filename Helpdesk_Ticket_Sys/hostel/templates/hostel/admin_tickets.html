@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Tickets | Hostel Helpdesk</title>
+  <link rel="stylesheet" href="{% static 'css/admin_tickets.css' %}" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk - Admin</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{% url 'admin_dashboard' %}">🏠 Dashboard</a></li>
+        <li><a href="{% url 'admin_tickets' %}">🎫 Tickets</a></li>
+       <!---- <li><a href="#">Feedback</a></li>
+        <li><a href="#">Profile</a></li>-->
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <a href="{% url 'admin_dashboard' %}" class="back-btn">⬅️ Back to Dashboard</a>
+    <h1>🎫 Manage Tickets</h1>
+  </div>
+
+  <div class="container">
+
+    {% if messages %}
+      <div class="messages">
+        {% for msg in messages %}
+          <div class="message {{ msg.tags }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if tickets %}
+      <table id="ticketTable">
+        <thead>
+          <tr>
+            <th>Ticket ID</th>
+            <th>Student</th>
+            <th>Room</th>
+            <th>Issue</th>
+            <th>Category</th>
+            <th>Assigned Warden</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in tickets %}
+            <tr>
+              <td>#{{ t.id }}</td>
+              <td>{{ t.student_name }}</td>
+              <td>{{ t.room_no }}</td>
+              <td title="{{ t.description }}">{{ t.description|truncatechars:40 }}</td>
+              <td>{{ t.category }}</td>
+              <td>
+                {% if t.assigned_to %}
+                  {{ t.assigned_to.username }}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+              <td>
+                <span class="status {{ t.status|lower|slugify }}">
+                  {{ t.status }}
+                </span>
+              </td>
+              <td>{{ t.created_at|date:"d M Y, H:i" }}</td>
+              <td>
+                <!-- Assign page -->
+                <a href="{% url 'admin_assign_ticket' t.id %}" class="btn assign">Assign</a>
+
+                <!-- Update status buttons -->
+                <a href="{% url 'admin_update_ticket_status' t.id 'In Progress' %}"
+                   class="btn progress">
+                  In Progress
+                </a>
+
+                <a href="{% url 'admin_update_ticket_status' t.id 'Resolved' %}"
+                   class="btn resolve">
+                  Resolve
+                </a>
+
+                <!-- Delete confirm page -->
+                <a href="{% url 'admin_delete_ticket' t.id %}" class="btn delete">
+                  Delete
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No tickets found.</p>
+    {% endif %}
+  </div>
+</body>
+</html>

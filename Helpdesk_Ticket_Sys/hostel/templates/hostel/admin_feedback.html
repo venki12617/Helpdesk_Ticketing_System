@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback Management | Hostel Helpdesk</title>
+  <link rel="stylesheet" href="{% static 'css/admin_feedback.css' %}">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk Admin</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{% url 'admin_dashboard' %}">🏠 Dashboard</a></li>
+        <li><a href="#">👥 Students</a></li>
+        <li><a href="#">🧑‍🏫 Wardens</a></li>
+        <li><a href="#">🎫 Tickets</a></li>
+        <!--<li><a href="#">⭐ Feedback</a></li>
+        <li><a href="#">👤 Profile</a></li>-->
+        <li><a href="#">🚪 Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Back Button and Title -->
+  <div class="top-bar">
+    <a href="{% url 'admin_dashboard' %}" class="back-btn">⬅ Back to Dashboard</a>
+    <h1>Feedback Management</h1>
+  </div>
+
+  <!-- Feedback Table -->
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Feedback ID</th>
+          <th>Student</th>
+          <th>Ticket ID</th>
+          <th>Rating</th>
+          <th>Comment</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#F001</td>
+          <td>#F001</td>
+          <td>Venkat</td>
+          <td>#T001</td>
+          <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
+          <td>Issue resolved quickly!</td>
+          <td><button class="delete-btn" onclick="confirmDelete(this)">🗑 Delete</button></td>
+        </tr>
+        <tr>
+          <td>#F002</td>
+          <td>#F002</td>
+          <td>Priya</td>
+          <td>#T002</td>
+          <td><span class="stars">⭐⭐⭐</span></td>
+          <td>Wi-Fi fixed but slow.</td>
+          <td><button class="delete-btn" onclick="confirmDelete(this)">🗑 Delete</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="{% static 'js/admin_feedback.js' %}"></script>
+</body>
+</html>

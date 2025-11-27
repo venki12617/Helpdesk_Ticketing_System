@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% if mode == 'edit' %}Edit Warden{% else %}Add Warden{% endif %} | Hostel Helpdesk</title>
+  <link rel="stylesheet" href="{% static 'css/admin_wardens.css' %}" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk - Admin</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{% url 'admin_dashboard' %}">🏠 Home</a></li>
+        <li><a href="{% url 'admin_wardens' %}">Wardens</a></li>
+        <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content">
+    <div class="top-bar">
+      <a href="{% url 'admin_wardens' %}" class="back-btn">← Back to Wardens</a>
+      <h1>{% if mode == 'edit' %}Edit Warden{% else %}Add Warden{% endif %}</h1>
+    </div>
+
+    {% if messages %}
+      <div class="messages">
+        {% for msg in messages %}
+          <div class="message {{ msg.tags }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" class="warden-form">
+      {% csrf_token %}
+
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required
+             value="{{ initial.username|default:'' }}" />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email"
+             value="{{ initial.email|default:'' }}" />
+
+      <label for="password">
+        {% if mode == 'edit' %}
+          Password (leave blank to keep unchanged)
+        {% else %}
+          Password
+        {% endif %}
+      </label>
+      <input id="password" name="password" type="password"
+             {% if mode != 'edit' %}required{% endif %} />
+
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="text"
+             value="{{ initial.phone|default:'' }}" />
+
+      <label for="assigned_block">Assigned Block</label>
+      <input id="assigned_block" name="assigned_block" type="text"
+             value="{{ initial.assigned_block|default:'' }}" />
+
+      <div class="form-actions">
+        <button type="submit" class="save-btn">
+          {% if mode == 'edit' %}Save Changes{% else %}Create Warden{% endif %}
+        </button>
+        <a href="{% url 'admin_wardens' %}" class="cancel-btn">Cancel</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

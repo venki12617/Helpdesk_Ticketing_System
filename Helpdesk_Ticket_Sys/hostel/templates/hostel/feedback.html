@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback | Hostel Helpdesk</title>
+  <link rel="stylesheet" href="{% static 'css/feedback.css' %}" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{% url 'student_dashboard' %}">🏠 Home</a></li>
+        <li><a href="#">📊 Dashboard</a></li>
+        <!--<li><a href="#">👤 Profile</a></li>-->
+        <li><a href="#">🚪 Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <h1>We Value Your Feedback 💬</h1>
+    <p>Please fill out the form below to help us improve hostel facilities.</p>
+
+    <!-- Feedback Form -->
+    <form class="feedback-form" id="feedbackForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="rating">Rating</label>
+      <select id="rating" required>
+        <option value="">Select rating</option>
+        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+        <option value="4">⭐⭐⭐⭐ Good</option>
+        <option value="3">⭐⭐⭐ Average</option>
+        <option value="2">⭐⭐ Poor</option>
+        <option value="1">⭐ Very Poor</option>
+      </select>
+
+      <label for="comments">Comments</label>
+      <textarea id="comments" placeholder="Write your feedback..." required></textarea>
+
+      <div class="buttons">
+        <button type="submit" class="btn">Submit</button>
+        <a href="{% url 'student_dashboard' %}" class="btn cancel">Cancel</a>
+      </div>
+    </form>
+
+    <!-- Success Popup -->
+    <div id="successPopup" class="popup">
+      <div class="popup-content">
+        <p>✅ Thank you for your feedback!</p>
+        <button id="okBtn" class="btn">OK</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="{% static 'js/feedback.js' %}"></script>
+</body>
+</html>

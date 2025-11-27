@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assign Ticket | Hostel Helpdesk</title>
+  <link rel="stylesheet" href="{% static 'css/admin_tickets.css' %}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk - Admin</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{% url 'admin_dashboard' %}">🏠 Dashboard</a></li>
+        <li><a href="{% url 'admin_tickets' %}">🎫 Tickets</a></li>
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container" style="max-width:600px; margin-top:30px;">
+    <a href="{% url 'admin_tickets' %}" class="back-btn">⬅ Back to Tickets</a>
+
+    <h1 style="margin-top:16px;">Assign Ticket #{{ ticket.id }}</h1>
+
+    <p><strong>Student:</strong> {{ ticket.student_name }}</p>
+    <p><strong>Room:</strong> {{ ticket.room_no }}</p>
+    <p><strong>Category:</strong> {{ ticket.category }}</p>
+    <p><strong>Description:</strong> {{ ticket.description }}</p>
+
+    <form method="post" style="margin-top:20px;">
+      {% csrf_token %}
+
+      <label for="warden">Select Warden:</label><br>
+      <select name="warden" id="warden" required style="margin-top:8px; padding:8px; width:100%;">
+        <option value="">-- Select Warden --</option>
+        {% for w in wardens %}
+          <option value="{{ w.user.id }}"
+            {% if ticket.assigned_to and ticket.assigned_to.id == w.user.id %}selected{% endif %}>
+            {{ w.user.username }} ({{ w.user.email }})
+          </option>
+        {% endfor %}
+      </select>
+
+      <div style="margin-top:18px; display:flex; gap:10px;">
+        <button type="submit" class="btn assign">Assign</button>
+        <a href="{% url 'admin_tickets' %}" class="btn delete" style="text-decoration:none; line-height:32px;">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

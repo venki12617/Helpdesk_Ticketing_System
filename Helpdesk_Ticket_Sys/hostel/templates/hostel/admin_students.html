@@ -1,0 +1,97 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Students | Hostel Helpdesk Admin</title>
+
+  <link rel="stylesheet" href="{% static 'css/admin_students.css' %}">
+</head>
+
+<body>
+
+  <!-- Navbar (inactive) -->
+  <header class="navbar inactive-navbar">
+    <div class="logo">🏛️ Hostel Helpdesk Admin</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{% url 'admin_dashboard' %}">🏠 Home</a></li>
+        <li><span>📊 Dashboard</span></li>
+       <!---- <li><a href="{% url 'admin_profile' %}">👤 Profile</a></li>-->
+        <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Section -->
+  <main class="content">
+
+    <div class="header-section">
+      <div class="left-buttons">
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">← Back to Dashboard</a>
+      </div>
+
+      <h1>Manage Students 👨‍🎓</h1>
+
+      <div class="right-buttons">
+        <a href="{% url 'admin_add_student' %}" class="add-btn">+ Add Student</a>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages">
+      {% for msg in messages %}
+      <div class="message {{ msg.tags }}">{{ msg }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Students Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Room No</th>
+          <th>Tickets</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+    <tbody>
+  {% for s in students %}
+    {% if s.user and s.user.id %}
+      <tr>
+        <td>{{ s.user.id }}</td>
+        <td>{{ s.user.username }}</td>
+        <td>{{ s.user.email }}</td>
+        <td>{{ s.phone|default:"-" }}</td>
+        <td>{% if s.room_no %}{{ s.room_no }}{% else %}-{% endif %}</td>
+        <td>{{ s.ticket_count }}</td>
+        <td class="actions">
+          <a class="edit-btn" href="{% url 'admin_edit_student' s.user.id %}">Edit</a>
+         <!-- <a class="view-btn" href="{% url 'admin_student_tickets' s.user.id %}">View Tickets</a>-->
+
+          <!-- DELETE: use a POST form (safer than GET) -->
+          <form method="post" action="{% url 'admin_delete_student' s.user.id %}" style="display:inline;" onsubmit="return confirm('Delete this student?');">
+            {% csrf_token %}
+            <button type="submit" class="delete-btn">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endif %}
+  {% empty %}
+    <tr><td colspan="7" class="no-data">No students found.</td></tr>
+  {% endfor %}
+</tbody>
+    </table>
+
+  </main>
+
+</body>
+</html>

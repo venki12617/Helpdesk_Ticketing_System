@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Confirm Delete | Hostel Helpdesk</title>
+  <link rel="stylesheet" href="{% static 'css/admin_students.css' %}" />
+  <style>
+    .confirm-box { max-width:600px; margin:60px auto; background:#fff; padding:24px; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,0.06); text-align:center; }
+    .confirm-actions { margin-top:18px; display:flex; gap:12px; justify-content:center; }
+  </style>
+</head>
+<body>
+  <header class="navbar inactive-navbar">
+    <div class="logo">🏛️ Hostel Helpdesk - Admin</div>
+  </header>
+
+  <main>
+    <div class="confirm-box">
+      <h2>Confirm delete</h2>
+      <p>Are you sure you want to delete student <strong>{{ student.user.username }}</strong> (ID: {{ student.user.id }}) ?</p>
+      <p class="small-muted">This will remove the user and their profile. Tickets raised by this user will also be affected depending on your model's on-delete rules.</p>
+
+      <form method="post" action="{% url 'admin_delete_student' student.user.id %}">
+        {% csrf_token %}
+        <div class="confirm-actions">
+          <button type="submit" class="btn delete-btn">Yes, delete</button>
+          <a href="{% url 'admin_students' %}" class="btn back-btn" style="text-decoration:none; display:inline-block; padding:10px 14px; background:#e0e6ef; color:#222; border-radius:6px;">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

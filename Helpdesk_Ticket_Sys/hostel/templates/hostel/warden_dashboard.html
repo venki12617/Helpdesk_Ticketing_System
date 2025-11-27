@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warden Dashboard | Hostel Helpdesk</title>
+  <link rel="stylesheet" href="{% static 'css/warden_dashboard.css' %}" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#">🏠 Home</a></li>
+
+        <li class="dropdown">
+          <a href="#">📊 Dashboard ▾</a>
+          <div class="dropdown-content">
+            <a href="{% url 'warden_assigned_tickets' %}">Assigned Tickets</a>
+            <a href="{% url 'warden_assigned_tickets' %}">Pending Tickets</a>
+            <a href="{% url 'warden_resolved_tickets' %}">Resolved Tickets</a>
+          </div>
+        </li>
+
+        <!--<li><a href="{% url 'warden_feedback' %}">🗣️ Feedback</a></li>
+        <li><a href="{% url 'warden_profile' %}">👤 Profile</a></li>-->
+        <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content">
+    <h1>Welcome, Warden 👋</h1>
+    <p>This is your dashboard overview. You can view and manage all tickets here.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h2>Assigned Tickets</h2>
+        <p>View tickets currently assigned to you.</p>
+        <a href="{% url 'warden_assigned_tickets' %}" class="btn">Assigned Tickets</a>
+      </div>
+      <div class="card">
+        <h2>Pending Tickets</h2>
+        <p>Monitor pending issues awaiting action.</p>
+        <a href="{% url 'warden_assigned_tickets' %}" class="btn">Pending Tickets</a>
+      </div>
+      <div class="card">
+        <h2>Resolved Tickets</h2>
+        <p>Track the tickets successfully resolved.</p>
+        <a href="{% url 'warden_resolved_tickets' %}" class="btn">Resolved Tickets</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

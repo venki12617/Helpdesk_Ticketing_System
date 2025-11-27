@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pending Tickets | Warden Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/warden_tickets.css' %}" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk - Warden</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{% url 'warden_dashboard' %}">🏠 Home</a></li>
+        <li><a href="{% url 'warden_assigned_tickets' %}">🎫 Assigned</a></li>
+        <li><a href="{% url 'warden_pending_tickets' %}" class="active">⏳ Pending</a></li>
+        <li><a href="{% url 'warden_resolved_tickets' %}">✅ Resolved</a></li>
+        <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="top-bar">
+    <a href="{% url 'warden_dashboard' %}" class="back-btn">← Back to Dashboard</a>
+    <h1>⏳ Pending Tickets</h1>
+  </div>
+
+  <div class="container">
+    {% if tickets %}
+      <table class="ticket-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Room</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in tickets %}
+          <tr>
+            <td>#{{ t.id }}</td>
+            <td>{{ t.student_name }}</td>
+            <td>{{ t.room_no }}</td>
+            <td>{{ t.category }}</td>
+            <td title="{{ t.description }}">{{ t.description|truncatechars:50 }}</td>
+            <td>
+              <span class="status-pill status-{{ t.status|slugify }}">
+                {{ t.status }}
+              </span>
+            </td>
+            <td>{{ t.created_at|date:"d M Y, H:i" }}</td>
+            <td class="actions">
+              <a href="{% url 'warden_update_ticket_status' t.id 'In Progress' %}"
+                 class="btn btn-progress">
+                In Progress
+              </a>
+              <a href="{% url 'warden_update_ticket_status' t.id 'Resolved' %}"
+                 class="btn btn-resolve">
+                Resolve
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No pending tickets.</p>
+    {% endif %}
+  </div>
+
+</body>
+</html>
